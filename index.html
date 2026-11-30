@@ -1,0 +1,3078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8F2E8" />
+  <title>DilSe — Apne Pyaar Ke Liye Romantic Website Banayein</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      /* App Builder Tokens: Warm Candlelight, Cream Linen, Terracotta & Muted Gold */
+      --bg: #F8F2E8;
+      --bg-elevated: #FFFBF5;
+      --bg-subtle: #EFE6D8;
+      --ink: #261C17;
+      --ink-muted: #6C5A4F;
+      --accent: #B64E38;
+      --accent-press: #923A27;
+      --accent-soft: rgba(182, 78, 56, 0.11);
+      --gold: #B88A44;
+      --gold-soft: rgba(184, 138, 68, 0.14);
+      --border: rgba(38, 28, 23, 0.13);
+      --border-strong: rgba(38, 28, 23, 0.24);
+      --success: #2C6E4D;
+      --success-soft: rgba(44, 110, 77, 0.12);
+      --danger: #A63232;
+      --danger-soft: rgba(166, 50, 50, 0.1);
+      --shadow-card: 0 10px 30px -12px rgba(48, 30, 18, 0.14);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur: 320ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(120% 70% at 50% 0%, rgba(184, 138, 68, 0.11) 0%, rgba(248, 242, 232, 0) 65%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100dvh;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: 16px; /* Prevents Android Chrome auto-zoom on focus */
+      color: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    .screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 18px 28px;
+      animation: screenIn var(--dur) var(--ease-out) both;
+    }
+
+    @keyframes screenIn {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* Typography */
+    .serif {
+      font-family: var(--font-serif);
+      letter-spacing: -0.015em;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wax-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    .page-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 32px;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 27px;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.48;
+    }
+
+    .roman-hint {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Touch Targets & Buttons (all 48px+) */
+    .btn {
+      min-height: 50px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 140ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.975);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFBF5;
+      box-shadow: 0 8px 20px -8px rgba(182, 78, 56, 0.55);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      background: var(--accent-press);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:active:not(:disabled) {
+      background: var(--bg-subtle);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-muted);
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-ghost:active:not(:disabled) {
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .btn-whatsapp {
+      background: #1F7A4C;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -8px rgba(31, 122, 76, 0.45);
+    }
+
+    .btn-whatsapp:active:not(:disabled) {
+      background: #18623C;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .icon-btn {
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      transition: transform 140ms var(--ease-out), background-color 160ms ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+      background: var(--bg-subtle);
+    }
+
+    /* Cards & Inputs */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .textarea {
+      min-height: 140px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 140ms var(--ease-out), background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .chip-btn:active {
+      transform: scale(0.97);
+    }
+
+    .chip-btn.active {
+      background: var(--ink);
+      color: var(--bg-elevated);
+      border-color: var(--ink);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-gold {
+      background: var(--gold-soft);
+      color: #825D22;
+      border: 1px solid rgba(184, 138, 68, 0.28);
+    }
+
+    .badge-free {
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+    }
+
+    .badge-success {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .notice {
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .notice-warn {
+      background: var(--gold-soft);
+      border-color: rgba(184, 138, 68, 0.35);
+      color: #6E4D19;
+    }
+
+    .notice-error {
+      background: var(--danger-soft);
+      border-color: rgba(166, 50, 50, 0.3);
+      color: var(--danger);
+    }
+
+    .notice-success {
+      background: var(--success-soft);
+      border-color: rgba(44, 110, 77, 0.3);
+      color: var(--success);
+    }
+
+    /* Header & Progress Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transform-origin: left center;
+      transition: transform 280ms var(--ease-out);
+    }
+
+    /* Landing Specific */
+    .landing-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 6px;
+    }
+
+    .sample-stage {
+      border-radius: 24px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .sample-viewport {
+      border-radius: 18px;
+      padding: 18px 16px;
+      min-height: 256px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 240ms ease, color 240ms ease;
+    }
+
+    .sample-mini-photo {
+      width: 100%;
+      height: 112px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    /* Occasion Cards */
+    .option-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-card {
+      min-height: 68px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      transition: transform 140ms var(--ease-out), border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .option-card:active {
+      transform: scale(0.985);
+    }
+
+    .option-card.selected {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(182, 78, 56, 0.08), rgba(184, 138, 68, 0.06));
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .option-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .option-sub {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .radio-ring {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .option-card.selected .radio-ring {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .option-card.selected .radio-ring::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FFFBF5;
+    }
+
+    /* Photo Grid Builder */
+    .photo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .photo-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .photo-item-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .photo-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--bg-subtle);
+    }
+
+    .photo-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    /* Message Builder Rows */
+    .msg-row {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Audio Track Selector */
+    .track-card {
+      min-height: 64px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .track-card.selected {
+      border-color: var(--accent);
+      background: rgba(182, 78, 56, 0.06);
+    }
+
+    /* Theme Picker */
+    .theme-preview-box {
+      border-radius: 22px;
+      padding: 18px;
+      min-height: 235px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .theme-card {
+      min-height: 98px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: var(--bg-elevated);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 140ms var(--ease-out), border-color 180ms ease;
+    }
+
+    .theme-card:active {
+      transform: scale(0.975);
+    }
+
+    .theme-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .swatch-strip {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    /* Sticky Bottom Footer Bar */
+    .sticky-actions {
+      margin-top: auto;
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* ============================================================
+       GENERATED ROMANTIC SITE EXPERIENCE
+       All four themes are free for everyone
+       ============================================================ */
+    .site-root {
+      --t-bg: #FAF5ED;
+      --t-surface: #FFFDF9;
+      --t-ink: #2B211B;
+      --t-muted: #705D51;
+      --t-accent: #B8533B;
+      --t-accent-text: #FFFBF5;
+      --t-gold: #C89B54;
+      --t-border: rgba(43, 33, 27, 0.14);
+      --t-glow: rgba(200, 155, 84, 0.14);
+
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(110% 60% at 50% 0%, var(--t-glow) 0%, transparent 70%),
+        var(--t-bg);
+      color: var(--t-ink);
+      position: relative;
+      padding: 16px 18px 24px;
+    }
+
+    .site-root[data-theme="khat"] {
+      --t-bg: #FAF5ED;
+      --t-surface: #FFFDF8;
+      --t-ink: #2B211B;
+      --t-muted: #6F5C51;
+      --t-accent: #B8533B;
+      --t-accent-text: #FFFBF5;
+      --t-gold: #C89B54;
+      --t-border: rgba(43, 33, 27, 0.14);
+      --t-glow: rgba(184, 83, 59, 0.1);
+    }
+
+    .site-root[data-theme="mehfil"] {
+      --t-bg: #F2F4EC;
+      --t-surface: #FAFBF6;
+      --t-ink: #1F2B23;
+      --t-muted: #56665B;
+      --t-accent: #9E544C;
+      --t-accent-text: #FFFDF9;
+      --t-gold: #7E8E6D;
+      --t-border: rgba(31, 43, 35, 0.14);
+      --t-glow: rgba(126, 142, 109, 0.16);
+    }
+
+    .site-root[data-theme="shab"] {
+      --t-bg: #1B1310;
+      --t-surface: #271C17;
+      --t-ink: #F7EFE2;
+      --t-muted: #CBBBA8;
+      --t-accent: #DF9E4B;
+      --t-accent-text: #1B1310;
+      --t-gold: #E4A853;
+      --t-border: rgba(247, 239, 226, 0.16);
+      --t-glow: rgba(228, 168, 83, 0.16);
+    }
+
+    .site-root[data-theme="gulab"] {
+      --t-bg: #FBF0EC;
+      --t-surface: #FFF9F7;
+      --t-ink: #441921;
+      --t-muted: #7F4A53;
+      --t-accent: #9D3445;
+      --t-accent-text: #FFF9F7;
+      --t-gold: #C69C63;
+      --t-border: rgba(68, 25, 33, 0.15);
+      --t-glow: rgba(157, 52, 69, 0.11);
+    }
+
+    .site-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 48px;
+      z-index: 2;
+    }
+
+    .site-pill-btn {
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--t-border);
+      background: var(--t-surface);
+      color: var(--t-ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 140ms var(--ease-out);
+    }
+
+    .site-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .site-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 18px 0;
+      animation: screenIn 380ms var(--ease-out) both;
+    }
+
+    .site-cta {
+      min-height: 52px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: var(--t-accent);
+      color: var(--t-accent-text);
+      font-weight: 600;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 140ms var(--ease-out), opacity 160ms ease;
+    }
+
+    .site-cta:active {
+      transform: scale(0.97);
+    }
+
+    .site-cta-outline {
+      min-height: 48px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--t-border);
+      background: var(--t-surface);
+      color: var(--t-ink);
+      font-weight: 600;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Sealed Envelope / Tap-to-reveal Card */
+    .reveal-envelope {
+      width: 100%;
+      background: var(--t-surface);
+      border: 1px solid var(--t-border);
+      border-radius: 24px;
+      padding: 26px 20px;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      position: relative;
+      transition: transform 220ms var(--ease-out), opacity 220ms ease;
+      box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.25);
+    }
+
+    .reveal-envelope:active {
+      transform: scale(0.985);
+    }
+
+    .wax-seal-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--t-accent);
+      color: var(--t-accent-text);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.35);
+    }
+
+    .revealed-quote {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 1.32;
+      font-weight: 500;
+      animation: cardReveal 320ms var(--ease-out) both;
+    }
+
+    @keyframes cardReveal {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    /* Polaroid Memories */
+    .polaroid-frame {
+      width: 100%;
+      background: var(--t-surface);
+      border: 1px solid var(--t-border);
+      border-radius: 20px;
+      padding: 12px 12px 18px;
+      box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.28);
+      touch-action: pan-y;
+    }
+
+    .polaroid-img {
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      object-fit: cover;
+      border-radius: 14px;
+      background: rgba(128, 128, 128, 0.08);
+    }
+
+    .polaroid-caption {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 21px;
+      line-height: 1.3;
+      margin-top: 14px;
+      color: var(--t-ink);
+      padding: 0 6px;
+    }
+
+    .memory-controls {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      gap: 10px;
+    }
+
+    .memory-nav-btn {
+      min-width: 52px;
+      min-height: 48px;
+      border-radius: 999px;
+      border: 1px solid var(--t-border);
+      background: var(--t-surface);
+      color: var(--t-ink);
+      font-size: 18px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .memory-nav-btn:disabled {
+      opacity: 0.35;
+    }
+
+    /* Typed Letter */
+    .letter-paper {
+      width: 100%;
+      text-align: left;
+      background: var(--t-surface);
+      border: 1px solid var(--t-border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.22);
+    }
+
+    .letter-body {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      line-height: 1.52;
+      white-space: pre-wrap;
+      min-height: 140px;
+    }
+
+    .typing-caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: var(--t-accent);
+      vertical-align: -2px;
+      margin-left: 2px;
+      animation: blinkCaret 900ms steps(2) infinite;
+    }
+
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translate3d(-50%, 20px, 0);
+      background: #261C17;
+      color: #FFFBF5;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 99;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      transition: transform 220ms var(--ease-out), opacity 220ms ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+
+    .link-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .typing-caret {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="app" class="app-shell" aria-live="polite"></main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. CONFIG — App settings
+         ====================================================================== */
+      const CONFIG = {
+        brandName: 'DilSe',
+        tagline: 'Kuch lafz, kuch yaadein — sirf unke liye.',
+        maxPhotoDimension: 1080,
+        photoQuality: 0.72,
+        minPhotos: 3,
+        maxPhotos: 6,
+        minMessages: 3,
+        maxMessages: 10,
+      };
+
+      /* ======================================================================
+         2. THEMES, OCCASIONS & BUILT-IN SAMPLE SVG ASSETS
+         ====================================================================== */
+      const THEMES = {
+        khat: {
+          id: 'khat',
+          name: 'Khat',
+          subtitle: 'Cotton paper & terracotta',
+          tier: 'free',
+          swatches: ['#FAF5ED', '#B8533B', '#C89B54'],
+          preview: { bg: '#FAF5ED', surface: '#FFFDF8', ink: '#2B211B', muted: '#6F5C51', accent: '#B8533B', accentText: '#FFFBF5' },
+        },
+        mehfil: {
+          id: 'mehfil',
+          name: 'Mehfil',
+          subtitle: 'Sage linen & dusty rose',
+          tier: 'free',
+          swatches: ['#F2F4EC', '#9E544C', '#7E8E6D'],
+          preview: { bg: '#F2F4EC', surface: '#FAFBF6', ink: '#1F2B23', muted: '#56665B', accent: '#9E544C', accentText: '#FFFDF9' },
+        },
+        shab: {
+          id: 'shab',
+          name: 'Shab',
+          subtitle: 'Candlelight & deep espresso',
+          tier: 'free',
+          swatches: ['#1B1310', '#DF9E4B', '#F7EFE2'],
+          preview: { bg: '#1B1310', surface: '#271C17', ink: '#F7EFE2', muted: '#CBBBA8', accent: '#DF9E4B', accentText: '#1B1310' },
+        },
+        gulab: {
+          id: 'gulab',
+          name: 'Gulab',
+          subtitle: 'Rosewater & crimson ink',
+          tier: 'free',
+          swatches: ['#FBF0EC', '#9D3445', '#C69C63'],
+          preview: { bg: '#FBF0EC', surface: '#FFF9F7', ink: '#441921', muted: '#7F4A53', accent: '#9D3445', accentText: '#FFF9F7' },
+        },
+      };
+
+      const OCCASIONS = {
+        anniversary: {
+          id: 'anniversary',
+          title: 'Anniversary',
+          urduLabel: 'Saalgirah — ek aur khoobsurat saal',
+          dateLabel: 'Hamari khaas tareekh',
+          badge: 'Saalgirah Mubarak',
+          starterMessages: [
+            'Tumhare saath guzra har din ek nayi kahani ban gaya.',
+            'Chahe jitna waqt guzar jaye, tumhari muskurahat aaj bhi pehli dafa jaisi lagti hai.',
+            'Shukriya har mushkil mein mera haath thaamne ke liye.',
+            'Aane wale saal bhi isi tarah pyaar aur sukoon se bhare hon.',
+          ],
+          sampleNote: 'Pata hi nahi chala waqt kaise guzar gaya, par ek baat tay hai — zindagi ka har khoobsurat lamha tumhare naam hai.',
+        },
+        birthday: {
+          id: 'birthday',
+          title: 'Birthday',
+          urduLabel: 'Saal-e-paidaish — unka khaas din',
+          dateLabel: 'Birthday ki tareekh',
+          badge: 'Happy Birthday',
+          starterMessages: [
+            'Aaj ka din isliye khaas hai kyunki is din tum duniya mein aaye.',
+            'Dua hai ke tumhari har subah khushiyon aur har shaam sukoon se bhari ho.',
+            'Tum meri zindagi ka sabse khoobsurat tohfa ho.',
+            'Is saal tumhare saare khwaab poore hon — aameen.',
+          ],
+          sampleNote: 'Janamdin mubarak! Tumhari hansi meri sabse pasandeeda awaaz hai. Dua hai yeh naya saal tumhare liye dher saari khushiyan laye.',
+        },
+        proposal: {
+          id: 'proposal',
+          title: 'Proposal',
+          urduLabel: 'Izhaar — dil ki baat kehni hai',
+          dateLabel: 'Aaj ya pehli mulaqat ki tareekh',
+          badge: 'Dil Ki Baat',
+          starterMessages: [
+            'Bahut dafa kehna chaha, aaj lafzon mein likh diya.',
+            'Tumhare aane ke baad har choti cheez mein khoobsurti dikhne lagi.',
+            'Kya tum meri har subah aur har shaam ka hissa banoge?',
+            'Mera haath thaam lo, baaki safar mil kar tay karenge.',
+          ],
+          sampleNote: 'Main zyada bade vaade nahi karta, bas itna jaanta hoon ke zindagi bhar tumhara saath chahiye. Kya tum hamesha mere saath chaloge?',
+        },
+        sorry: {
+          id: 'sorry',
+          title: 'Sorry',
+          urduLabel: 'Maafi — dil se maafi maangni hai',
+          dateLabel: 'Woh din jab se hum saath hain',
+          badge: 'Dil Se Maafi',
+          starterMessages: [
+            'Mujhse ghalti hui, aur mujhe uska poora ehsaas hai.',
+            'Tumhari naraazgi mujhse bardasht nahi hoti.',
+            'Mera maqsad kabhi tumhara dil dukhana nahi tha.',
+            'Ek mauqa do ke main sab kuch phir se theek kar sakoon.',
+          ],
+          sampleNote: 'Mujhe maaf kar do. Lafz shayad kaafi na hon, par meri har koshish hogi ke tumhare chehre par wahi muskurahat wapas laa sakoon.',
+        },
+      };
+
+      const TRACKS = {
+        none: { id: 'none', name: 'Koi Music Nahi', desc: 'Silent experience (Free)', tier: 'free' },
+        chandni: { id: 'chandni', name: 'Chandni Raat', desc: 'Warm acoustic-lute arpeggio', tier: 'free' },
+        barsaat: { id: 'barsaat', name: 'Naram Baarish', desc: 'Soft candlelight chords', tier: 'free' },
+        dharkan: { id: 'dharkan', name: 'Dil Ki Dharkan', desc: 'Gentle music-box waltz', tier: 'free' },
+        custom: { id: 'custom', name: 'Custom Audio URL', desc: 'Apna direct MP3 link lagayein', tier: 'free' },
+      };
+
+      function makeSvgDataUrl(svgBody) {
+        const full = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440">${svgBody}</svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(full);
+      }
+
+      const SAMPLE_SVG_PHOTOS = [
+        {
+          id: 'sp1',
+          caption: 'Shaam ki pehli chai aur lambi baatein',
+          dataUrl: makeSvgDataUrl(`
+            <rect width="400" height="440" fill="#F3E6D3"/>
+            <circle cx="290" cy="115" r="56" fill="#E39D6B" opacity="0.55"/>
+            <path d="M0 320 Q120 275 230 305 T400 285 L400 440 L0 440 Z" fill="#C97F5D" opacity="0.3"/>
+            <rect x="135" y="190" width="130" height="105" rx="22" fill="#FFFBF5" stroke="#5A3A29" stroke-width="4"/>
+            <path d="M265 215 C295 215 295 265 265 265" fill="none" stroke="#5A3A29" stroke-width="4"/>
+            <ellipse cx="200" cy="192" rx="64" ry="12" fill="#8C4E32"/>
+            <path d="M175 155 Q165 135 178 118 M205 150 Q195 128 208 110 M232 158 Q224 138 235 122" fill="none" stroke="#B64E38" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+            <rect x="105" y="302" width="190" height="12" rx="6" fill="#5A3A29" opacity="0.78"/>
+          `),
+        },
+        {
+          id: 'sp2',
+          caption: 'Baarish ke baad khali sadak par walk',
+          dataUrl: makeSvgDataUrl(`
+            <rect width="400" height="440" fill="#E6ECE2"/>
+            <circle cx="115" cy="110" r="46" fill="#D5B06B" opacity="0.55"/>
+            <path d="M0 310 Q200 250 400 315 L400 440 L0 440 Z" fill="#7E8E6D" opacity="0.38"/>
+            <path d="M160 440 L195 295 L215 295 L270 440 Z" fill="#56665B" opacity="0.35"/>
+            <path d="M125 225 Q200 140 275 225 Z" fill="#9E544C"/>
+            <line x1="200" y1="185" x2="200" y2="292" stroke="#2F3B32" stroke-width="4" stroke-linecap="round"/>
+            <path d="M200 292 Q200 304 188 302" fill="none" stroke="#2F3B32" stroke-width="4" stroke-linecap="round"/>
+            <line x1="88" y1="88" x2="80" y2="112" stroke="#7E8E6D" stroke-width="3" stroke-linecap="round"/>
+            <line x1="312" y1="96" x2="304" y2="120" stroke="#7E8E6D" stroke-width="3" stroke-linecap="round"/>
+            <line x1="340" y1="150" x2="332" y2="174" stroke="#7E8E6D" stroke-width="3" stroke-linecap="round"/>
+          `),
+        },
+        {
+          id: 'sp3',
+          caption: 'Chhat par chandni aur hamari khamoshi',
+          dataUrl: makeSvgDataUrl(`
+            <rect width="400" height="440" fill="#231915"/>
+            <circle cx="285" cy="110" r="44" fill="#F4DFB6"/>
+            <circle cx="302" cy="100" r="38" fill="#231915"/>
+            <circle cx="88" cy="88" r="3" fill="#E4A853"/>
+            <circle cx="148" cy="64" r="2.5" fill="#F7EFE2"/>
+            <circle cx="215" cy="126" r="3" fill="#E4A853"/>
+            <circle cx="96" cy="180" r="2.5" fill="#F7EFE2"/>
+            <circle cx="332" cy="204" r="3" fill="#E4A853"/>
+            <path d="M0 325 L120 275 L220 315 L320 265 L400 305 L400 440 L0 440 Z" fill="#3A2820"/>
+            <circle cx="176" cy="272" r="14" fill="#DF9E4B" opacity="0.85"/>
+            <circle cx="212" cy="276" r="13" fill="#C86446" opacity="0.85"/>
+          `),
+        },
+        {
+          id: 'sp4',
+          caption: 'Har saal isi tarah haath mein haath',
+          dataUrl: makeSvgDataUrl(`
+            <rect width="400" height="440" fill="#F9E8E2"/>
+            <circle cx="200" cy="195" r="112" fill="#E8B9AF" opacity="0.45"/>
+            <path d="M200 285 C200 285 110 228 110 168 C110 138 135 118 162 118 C182 118 194 130 200 142 C206 130 218 118 238 118 C265 118 290 138 290 168 C290 228 200 285 200 285 Z" fill="#9D3445"/>
+            <path d="M168 158 C154 158 145 170 148 182" fill="none" stroke="#FFF9F7" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+            <line x1="120" y1="342" x2="280" y2="342" stroke="#C69C63" stroke-width="3" stroke-linecap="round"/>
+          `),
+        },
+      ];
+
+      function buildSampleSite(occasionId = 'anniversary') {
+        const occ = OCCASIONS[occasionId] || OCCASIONS.anniversary;
+        const themeMap = {
+          anniversary: 'khat',
+          birthday: 'gulab',
+          proposal: 'shab',
+          sorry: 'mehfil',
+        };
+        return {
+          id: 'sample-' + occasionId,
+          slug: 'zain-hira',
+          version: 1,
+          isSample: true,
+          plan: 'free',
+          orderId: 'DS-0000',
+          senderName: 'Zain',
+          partnerName: 'Hira',
+          occasion: occ.id,
+          occasionDate: '2024-11-28',
+          themeId: themeMap[occ.id] || 'khat',
+          trackId: 'chandni',
+          customTrackUrl: '',
+          photos: SAMPLE_SVG_PHOTOS.map((p) => ({ ...p })),
+          messages: occ.starterMessages.map((text, idx) => ({ id: 'sm-' + idx, text })),
+          finalNote: occ.sampleNote,
+        };
+      }
+
+      /* ======================================================================
+         3. STORAGE ADAPTER (Phase 1: localStorage | Phase 2-ready async API)
+         ====================================================================== */
+      const STORAGE_KEYS = {
+        DRAFT: 'dilse_builder_draft_v1',
+        SITES: 'dilse_sites_v1',
+        SLUGS: 'dilse_slug_index_v1',
+      };
+
+      function safeJsonParse(raw, fallback) {
+        if (!raw) return fallback;
+        try {
+          return JSON.parse(raw);
+        } catch (_err) {
+          return fallback;
+        }
+      }
+
+      function slugify(str) {
+        return String(str || '')
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 36);
+      }
+
+      function randomDigits(len = 4) {
+        let out = '';
+        for (let i = 0; i < len; i++) {
+          out += Math.floor(Math.random() * 10);
+        }
+        return out;
+      }
+
+      /**
+       * Phase 1 LocalStorageAdapter — returns Promises so swapping to
+       * SupabaseAdapter / FirebaseAdapter in Phase 2 requires zero UI rewrites.
+       *
+       * Phase 2 Migration Guide:
+       * - saveSite(site): upload photo blobs to Storage bucket -> store public URLs
+       *   in JSON -> upsert row in `sites` table keyed by `slug` / `id`.
+       * - getSite(key): SELECT * FROM sites WHERE slug = key OR id = key LIMIT 1.
+       */
+      const LocalStorageAdapter = {
+        async loadDraft() {
+          try {
+            const parsed = safeJsonParse(localStorage.getItem(STORAGE_KEYS.DRAFT), null);
+            return parsed;
+          } catch (_err) {
+            return null;
+          }
+        },
+
+        async saveDraft(draft) {
+          localStorage.setItem(STORAGE_KEYS.DRAFT, JSON.stringify(draft));
+          return draft;
+        },
+
+        async clearDraft() {
+          try {
+            localStorage.removeItem(STORAGE_KEYS.DRAFT);
+          } catch (_err) {}
+        },
+
+        async listSites() {
+          try {
+            const map = safeJsonParse(localStorage.getItem(STORAGE_KEYS.SITES), {});
+            return Object.values(map).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+          } catch (_err) {
+            return [];
+          }
+        },
+
+        async isSlugAvailable(candidateSlug, ignoreSiteId = null) {
+          const clean = slugify(candidateSlug);
+          if (!clean || clean.length < 3) return false;
+          const slugs = safeJsonParse(localStorage.getItem(STORAGE_KEYS.SLUGS), {});
+          const ownerId = slugs[clean];
+          return !ownerId || ownerId === ignoreSiteId;
+        },
+
+        async saveSite(siteData) {
+          const sites = safeJsonParse(localStorage.getItem(STORAGE_KEYS.SITES), {});
+          const slugs = safeJsonParse(localStorage.getItem(STORAGE_KEYS.SLUGS), {});
+          const now = new Date().toISOString();
+
+          const id = siteData.id || 'ds_' + Date.now().toString(36) + randomDigits(2);
+          let slug = slugify(siteData.slug);
+          if (!slug || slug.length < 3) {
+            slug = slugify(`${siteData.senderName}-${siteData.partnerName}`) || 'pyaar';
+            slug = `${slug}-${randomDigits(4)}`;
+          }
+
+          // Remove previous slug pointing to this id
+          for (const [existingSlug, existingId] of Object.entries(slugs)) {
+            if (existingId === id && existingSlug !== slug) {
+              delete slugs[existingSlug];
+            }
+          }
+
+          if (slugs[slug] && slugs[slug] !== id) {
+            slug = `${slug}-${randomDigits(3)}`;
+          }
+
+          const record = {
+            ...siteData,
+            id,
+            slug,
+            version: 1,
+            createdAt: siteData.createdAt || now,
+            updatedAt: now,
+          };
+
+          sites[id] = record;
+          slugs[slug] = id;
+
+          localStorage.setItem(STORAGE_KEYS.SITES, JSON.stringify(sites));
+          localStorage.setItem(STORAGE_KEYS.SLUGS, JSON.stringify(slugs));
+          return record;
+        },
+
+        async getSite(idOrSlug) {
+          if (!idOrSlug) return null;
+          const key = String(idOrSlug).trim();
+          if (key === 'sample') return buildSampleSite('anniversary');
+          const sites = safeJsonParse(localStorage.getItem(STORAGE_KEYS.SITES), {});
+          if (sites[key]) return sites[key];
+          const slugs = safeJsonParse(localStorage.getItem(STORAGE_KEYS.SLUGS), {});
+          const mappedId = slugs[slugify(key)];
+          return mappedId && sites[mappedId] ? sites[mappedId] : null;
+        },
+      };
+
+      const storage = LocalStorageAdapter;
+
+      /* ======================================================================
+         4. ROMANTIC WEB AUDIO SYNTHESIZER (Zero External Audio Files)
+         ====================================================================== */
+      const RomanticAudio = (() => {
+        let ctx = null;
+        let htmlAudio = null;
+        let loopTimer = null;
+        let activeTrack = null;
+        let isPlaying = false;
+        let activeOscillators = [];
+
+        const TRACK_PATTERNS = {
+          chandni: {
+            tempoMs: 520,
+            wave: 'triangle',
+            notes: [293.66, 369.99, 440.0, 587.33, 440.0, 369.99, 329.63, 392.0, 493.88, 587.33, 493.88, 392.0],
+          },
+          barsaat: {
+            tempoMs: 680,
+            wave: 'sine',
+            notes: [261.63, 329.63, 392.0, 493.88, 349.23, 440.0, 523.25, 440.0, 293.66, 349.23, 440.0, 392.0],
+          },
+          dharkan: {
+            tempoMs: 460,
+            wave: 'sine',
+            notes: [440.0, 523.25, 659.25, 587.33, 523.25, 440.0, 392.0, 493.88, 587.33, 523.25, 493.88, 440.0],
+          },
+        };
+
+        function ensureContext() {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+          }
+          if (ctx && ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        }
+
+        function playTone(freq, durationSec, wave) {
+          const ac = ensureContext();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = wave || 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.075, now + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + durationSec + 0.03);
+          activeOscillators.push(osc);
+          osc.onended = () => {
+            activeOscillators = activeOscillators.filter((o) => o !== osc);
+          };
+        }
+
+        function stop() {
+          isPlaying = false;
+          if (loopTimer) {
+            clearInterval(loopTimer);
+            loopTimer = null;
+          }
+          activeOscillators.forEach((osc) => {
+            try { osc.stop(); } catch (_e) {}
+          });
+          activeOscillators = [];
+          if (htmlAudio) {
+            try {
+              htmlAudio.pause();
+              htmlAudio.currentTime = 0;
+            } catch (_e) {}
+            htmlAudio = null;
+          }
+        }
+
+        function start(trackId, customUrl = '') {
+          stop();
+          if (!trackId || trackId === 'none') return false;
+          activeTrack = trackId;
+
+          if (trackId === 'custom' && customUrl) {
+            try {
+              htmlAudio = new Audio(customUrl);
+              htmlAudio.loop = true;
+              htmlAudio.volume = 0.55;
+              const p = htmlAudio.play();
+              if (p && typeof p.catch === 'function') {
+                p.catch(() => {
+                  // Fallback gracefully if blocked or unreachable
+                  isPlaying = false;
+                });
+              }
+              isPlaying = true;
+              return true;
+            } catch (_e) {
+              return false;
+            }
+          }
+
+          const pattern = TRACK_PATTERNS[trackId] || TRACK_PATTERNS.chandni;
+          if (!ensureContext()) return false;
+
+          isPlaying = true;
+          let step = 0;
+          const trigger = () => {
+            if (!isPlaying) return;
+            const freq = pattern.notes[step % pattern.notes.length];
+            playTone(freq, (pattern.tempoMs / 1000) * 1.65, pattern.wave);
+            step++;
+          };
+          trigger();
+          loopTimer = setInterval(trigger, pattern.tempoMs);
+          return true;
+        }
+
+        function getState() {
+          return { isPlaying, activeTrack };
+        }
+
+        return { start, stop, getState };
+      })();
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && RomanticAudio.getState().isPlaying) {
+          RomanticAudio.stop();
+        }
+      });
+
+      /* ======================================================================
+         6. CLIENT-SIDE IMAGE COMPRESSION
+         ====================================================================== */
+      function compressImageFile(file) {
+        return new Promise((resolve, reject) => {
+          const objectUrl = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const maxDim = CONFIG.maxPhotoDimension;
+              let { width, height } = img;
+              if (width > maxDim || height > maxDim) {
+                if (width >= height) {
+                  height = Math.round((height * maxDim) / width);
+                  width = maxDim;
+                } else {
+                  width = Math.round((width * maxDim) / height);
+                  height = maxDim;
+                }
+              }
+
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, width);
+              canvas.height = Math.max(1, height);
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+              let dataUrl = canvas.toDataURL('image/jpeg', CONFIG.photoQuality);
+              // Second pass if unusually dense
+              if (dataUrl.length > 350000) {
+                const scale = 0.72;
+                canvas.width = Math.max(1, Math.round(canvas.width * scale));
+                canvas.height = Math.max(1, Math.round(canvas.height * scale));
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                dataUrl = canvas.toDataURL('image/jpeg', 0.62);
+              }
+              resolve({ dataUrl, width: canvas.width, height: canvas.height });
+            } catch (err) {
+              reject(err);
+            } finally {
+              URL.revokeObjectURL(objectUrl);
+            }
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            reject(new Error('Image load failed'));
+          };
+          img.src = objectUrl;
+        });
+      }
+
+      /* ======================================================================
+         7. HELPERS (Escaping, Dates, Share URLs, Clipboard, Toast)
+         ====================================================================== */
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatDisplayDate(isoDate) {
+        if (!isoDate) return '';
+        const parts = String(isoDate).split('-');
+        if (parts.length !== 3) return isoDate;
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (Number.isNaN(d.getTime())) return isoDate;
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+      }
+
+      function buildShareUrl(slugOrId) {
+        const base = window.location.href.split('#')[0].split('?')[0];
+        if (window.location.protocol === 'file:') {
+          return `${base}#s=${encodeURIComponent(slugOrId)}`;
+        }
+        return `${base}?s=${encodeURIComponent(slugOrId)}`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (_e) {}
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (_e) {
+          return false;
+        }
+      }
+
+      function prefersReducedMotion() {
+        return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      }
+
+      /* ======================================================================
+         8. APPLICATION STATE & ROUTE PARSING
+         ====================================================================== */
+      function createDefaultDraft() {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        return {
+          id: '',
+          slug: '',
+          orderId: 'DS-' + randomDigits(4),
+          plan: 'free',
+          senderName: '',
+          partnerName: '',
+          occasion: 'anniversary',
+          occasionDate: `${yyyy}-${mm}-${dd}`,
+          photos: [],
+          messages: [
+            { id: 'm1', text: '' },
+            { id: 'm2', text: '' },
+            { id: 'm3', text: '' },
+          ],
+          trackId: 'none',
+          customTrackUrl: '',
+          finalNote: '',
+          themeId: 'khat',
+        };
+      }
+
+      const state = {
+        mode: 'landing', // 'landing' | 'builder' | 'themes' | 'final' | 'site' | 'mysites'
+        builderStep: 1,  // 1..8
+        landingSampleOccasion: 'anniversary',
+        landingSampleStep: 'intro', // 'intro' | 'message' | 'photo'
+        themePreviewTab: 'intro', // 'intro' | 'message' | 'photo' | 'note'
+        draft: createDefaultDraft(),
+        savedSite: null,
+        existingDraftAvailable: false,
+        savedSitesCount: 0,
+        // Generated site viewer state
+        viewer: {
+          site: null,
+          isPreview: false,
+          returnMode: 'landing',
+          screen: 'intro', // 'intro' | 'messages' | 'photos' | 'note' | 'ending'
+          msgIndex: 0,
+          msgRevealed: false,
+          photoIndex: 0,
+          audioStarted: false,
+          audioMuted: false,
+          typingDone: false,
+          typingSkip: false,
+        },
+        slugStatus: '',
+      };
+
+      const appEl = document.getElementById('app');
+
+      function persistDraftQuiet() {
+        storage.saveDraft(state.draft).catch(() => {});
+      }
+
+      function getRouteFromLocation() {
+        const search = new URLSearchParams(window.location.search);
+        const rawHash = window.location.hash.replace(/^#/, '');
+        const hashParams = new URLSearchParams(rawHash.includes('=') ? rawHash : '');
+
+        const siteKey = search.get('s') || hashParams.get('s');
+        if (siteKey) {
+          return { type: 'site', key: siteKey };
+        }
+        if (search.get('sample') === '1' || hashParams.get('sample') === '1') {
+          return { type: 'sample' };
+        }
+        return { type: 'builder' };
+      }
+
+      /* ======================================================================
+         9. RENDERING: LANDING, BUILDER (8 STEPS), THEMES, FINAL
+         ====================================================================== */
+      function render() {
+        if (state.mode !== 'site') {
+          RomanticAudio.stop();
+        }
+        switch (state.mode) {
+          case 'landing':
+            renderLanding();
+            break;
+          case 'mysites':
+            renderMySites();
+            break;
+          case 'builder':
+            renderBuilderStep();
+            break;
+          case 'themes':
+            renderThemePicker();
+            break;
+          case 'final':
+            renderFinal();
+            break;
+          case 'site':
+            renderGeneratedSite();
+            break;
+          default:
+            renderLanding();
+        }
+      }
+
+      function renderLanding() {
+        const sample = buildSampleSite(state.landingSampleOccasion);
+        const theme = THEMES[sample.themeId].preview;
+        const occ = OCCASIONS[sample.occasion];
+
+        let previewInner = '';
+        if (state.landingSampleStep === 'intro') {
+          previewInner = `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge" style="background:rgba(128,128,128,0.12); color:${theme.ink};">${escapeHtml(occ.badge)}</span>
+              <span style="font-size:12px; color:${theme.muted};">${escapeHtml(formatDisplayDate(sample.occasionDate))}</span>
+            </div>
+            <div style="text-align:center; padding:8px 0;">
+              <div class="serif" style="font-size:32px; font-weight:600; line-height:1.1;">${escapeHtml(sample.senderName)} &amp; ${escapeHtml(sample.partnerName)}</div>
+              <p style="font-size:13.5px; color:${theme.muted}; margin-top:6px;">${escapeHtml(occ.urduLabel)}</p>
+            </div>
+            <div style="display:flex; gap:8px; justify-content:center;">
+              <button type="button" class="btn" data-action="sample-next" style="min-height:48px; background:${theme.accent}; color:${theme.accentText}; font-size:14px; padding:10px 18px;">Tap to open preview →</button>
+            </div>
+          `;
+        } else if (state.landingSampleStep === 'message') {
+          previewInner = `
+            <div style="font-size:12px; color:${theme.muted}; text-transform:uppercase; letter-spacing:0.06em;">Tap-to-reveal message • 1 / 4</div>
+            <div class="serif" style="font-size:23px; line-height:1.3; font-style:italic;">“${escapeHtml(sample.messages[0].text)}”</div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:12px; color:${theme.muted};">From ${escapeHtml(sample.senderName)}</span>
+              <button type="button" class="btn" data-action="sample-next" style="min-height:48px; background:${theme.accent}; color:${theme.accentText}; font-size:14px; padding:10px 16px;">Photo dekho →</button>
+            </div>
+          `;
+        } else {
+          previewInner = `
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img src="${sample.photos[0].dataUrl}" alt="${escapeHtml(sample.photos[0].caption)}" class="sample-mini-photo" style="width:110px; height:118px; flex-shrink:0;" />
+              <div style="text-align:left;">
+                <div style="font-size:11.5px; color:${theme.muted}; text-transform:uppercase; letter-spacing:0.05em;">Photo Memory</div>
+                <div class="serif" style="font-size:19px; line-height:1.25; margin-top:4px;">“${escapeHtml(sample.photos[0].caption)}”</div>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <button type="button" class="btn" data-action="sample-next" style="min-height:48px; border:1px solid rgba(128,128,128,0.28); color:${theme.ink}; font-size:13.5px; padding:8px 14px;">Reset preview</button>
+              <button type="button" class="btn" data-action="open-full-sample" style="min-height:48px; background:${theme.accent}; color:${theme.accentText}; font-size:14px; padding:10px 16px;">Full Sample Dekho</button>
+            </div>
+          `;
+        }
+
+        appEl.innerHTML = `
+          <section class="screen landing-hero">
+            <header class="top-bar" style="margin-bottom:4px;">
+              <div class="brand-wordmark">
+                <span class="wax-dot" aria-hidden="true"></span>
+                <span>${escapeHtml(CONFIG.brandName)}</span>
+              </div>
+              ${state.savedSitesCount > 0 ? `<button type="button" class="btn-ghost" data-action="open-mysites" style="font-size:14px; font-weight:600;">Meri Sites (${state.savedSitesCount})</button>` : ''}
+            </header>
+
+            <div>
+              <h1 class="page-title">Apne partner ke liye ek <em>dil se</em> romantic website banayein.</h1>
+              <p class="subtitle" style="margin-top:8px;">Photos, chote messages, dhun aur aakhri khat — 2 minute mein shareable link tayyar.</p>
+            </div>
+
+            <div class="pill-row" role="tablist" aria-label="Sample occasion preview">
+              ${Object.values(OCCASIONS).map((o) => `
+                <button type="button" role="tab" aria-selected="${state.landingSampleOccasion === o.id}" class="chip-btn ${state.landingSampleOccasion === o.id ? 'active' : ''}" data-action="switch-sample-occ" data-occ="${o.id}">${escapeHtml(o.title)}</button>
+              `).join('')}
+            </div>
+
+            <div class="sample-stage">
+              <div class="sample-viewport" style="background:${theme.bg}; color:${theme.ink}; border:1px solid rgba(128,128,128,0.18);">
+                ${previewInner}
+              </div>
+            </div>
+
+            <div class="sticky-actions" style="padding-top:8px;">
+              <button type="button" class="btn btn-primary btn-block" data-action="start-builder">Banao — Shuru Karein</button>
+              <button type="button" class="btn btn-secondary btn-block" data-action="open-full-sample">Poora Sample Experience Dekho</button>
+              ${state.existingDraftAvailable ? `
+                <button type="button" class="btn btn-ghost btn-block" data-action="resume-draft">Adhoora draft jaari rakhein →</button>
+              ` : ''}
+            </div>
+          </section>
+        `;
+      }
+
+      async function renderMySites() {
+        const sites = await storage.listSites();
+        appEl.innerHTML = `
+          <section class="screen">
+            <div class="top-bar">
+              <button type="button" class="icon-btn" data-action="go-landing" aria-label="Back">←</button>
+              <h2 class="section-title" style="font-size:24px;">Meri Banayi Sites</h2>
+              <div style="width:48px;"></div>
+            </div>
+            <p class="subtitle" style="margin-bottom:14px;">Is browser mein saved websites. Kholne ya edit karne ke liye tap karein.</p>
+            <div class="option-stack">
+              ${sites.length === 0 ? `<div class="notice">Abhi koi site save nahi hui.</div>` : sites.map((s) => `
+                <div class="card" style="padding:14px;">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                    <div>
+                      <div class="serif" style="font-size:22px; font-weight:600;">${escapeHtml(s.senderName)} &amp; ${escapeHtml(s.partnerName)}</div>
+                      <div class="roman-hint">${escapeHtml(OCCASIONS[s.occasion]?.title || s.occasion)} • ${escapeHtml(THEMES[s.themeId]?.name || s.themeId)}</div>
+                      <div class="roman-hint" style="margin-top:2px;">/${escapeHtml(s.slug)}</div>
+                    </div>
+                    <span class="badge badge-free">Free</span>
+                  </div>
+                  <div class="action-row" style="margin-top:12px;">
+                    <button type="button" class="btn btn-primary" style="flex:1; min-height:48px;" data-action="open-saved-site" data-id="${escapeHtml(s.id)}">Kholo</button>
+                    <button type="button" class="btn btn-secondary" style="flex:1; min-height:48px;" data-action="edit-saved-site" data-id="${escapeHtml(s.id)}">Edit</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderBuilderStep() {
+        const step = state.builderStep;
+        const d = state.draft;
+        const pct = Math.max(0.125, step / 8);
+
+        let bodyHtml = '';
+        let canProceed = true;
+        let nextLabel = 'Aagay →';
+
+        if (step === 1) {
+          canProceed = d.senderName.trim().length > 0;
+          bodyHtml = `
+            <h2 class="section-title">Pehle apna naam likhein</h2>
+            <p class="subtitle" style="margin-top:6px;">Jo aapke partner ko intro aur aakhri khat mein dikhega.</p>
+            <div style="margin-top:20px;">
+              <label class="field-label" for="senderNameInput">Tumhara Naam (Your Name)</label>
+              <input id="senderNameInput" class="input" type="text" maxlength="40" placeholder="Jaise: Zain" value="${escapeHtml(d.senderName)}" autocomplete="given-name" />
+            </div>
+          `;
+        } else if (step === 2) {
+          canProceed = d.partnerName.trim().length > 0;
+          bodyHtml = `
+            <h2 class="section-title">Yeh website kiske naam hai?</h2>
+            <p class="subtitle" style="margin-top:6px;">Unka naam likhein jinke chehre par muskurahat laani hai.</p>
+            <div style="margin-top:20px;">
+              <label class="field-label" for="partnerNameInput">Unka Naam (Partner's Name)</label>
+              <input id="partnerNameInput" class="input" type="text" maxlength="40" placeholder="Jaise: Hira" value="${escapeHtml(d.partnerName)}" />
+            </div>
+          `;
+        } else if (step === 3) {
+          canProceed = Boolean(OCCASIONS[d.occasion]);
+          bodyHtml = `
+            <h2 class="section-title">Kya khaas mauqa hai?</h2>
+            <p class="subtitle" style="margin-top:6px;">Isi hisaab se lafz aur ehsaas sajaye jayenge.</p>
+            <div class="option-stack" style="margin-top:18px;">
+              ${Object.values(OCCASIONS).map((o) => `
+                <button type="button" class="option-card ${d.occasion === o.id ? 'selected' : ''}" data-action="select-occasion" data-occ="${o.id}">
+                  <div>
+                    <div class="option-title">${escapeHtml(o.title)}</div>
+                    <div class="option-sub">${escapeHtml(o.urduLabel)}</div>
+                  </div>
+                  <span class="radio-ring" aria-hidden="true"></span>
+                </button>
+              `).join('')}
+            </div>
+          `;
+        } else if (step === 4) {
+          const occ = OCCASIONS[d.occasion] || OCCASIONS.anniversary;
+          canProceed = Boolean(d.occasionDate);
+          bodyHtml = `
+            <h2 class="section-title">${escapeHtml(occ.dateLabel)}</h2>
+            <p class="subtitle" style="margin-top:6px;">Woh tareekh chuno jo hamesha yaad rahe.</p>
+            <div style="margin-top:20px;">
+              <label class="field-label" for="occasionDateInput">Tareekh (Date)</label>
+              <input id="occasionDateInput" class="input" type="date" value="${escapeHtml(d.occasionDate)}" />
+            </div>
+          `;
+        } else if (step === 5) {
+          const count = d.photos.length;
+          canProceed = count >= CONFIG.minPhotos && count <= CONFIG.maxPhotos;
+          bodyHtml = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <h2 class="section-title">Yaadein chuno (${CONFIG.minPhotos}–${CONFIG.maxPhotos} photos)</h2>
+                <p class="subtitle" style="margin-top:6px;">Photos phone par hi compress ho kar save hoti hain.</p>
+              </div>
+              <span class="badge ${canProceed ? 'badge-success' : 'badge-gold'}">${count} / ${CONFIG.maxPhotos}</span>
+            </div>
+
+            <div style="margin-top:16px; display:flex; flex-direction:column; gap:10px;">
+              <input id="photoFileInput" class="sr-only" type="file" accept="image/*" multiple />
+              <button type="button" class="btn btn-secondary btn-block" data-action="trigger-photo-upload" ${count >= CONFIG.maxPhotos ? 'disabled' : ''}>
+                ${count >= CONFIG.maxPhotos ? '6 Photos Poori Ho Gayin' : '+ Gallery Se Photos Chuno'}
+              </button>
+              ${count < CONFIG.minPhotos ? `
+                <button type="button" class="btn btn-ghost" data-action="fill-sample-photos" style="font-size:13.5px;">Abhi photos nahi? Test ke liye sample cards lagayein</button>
+              ` : ''}
+            </div>
+
+            <div class="photo-list">
+              ${d.photos.map((p, idx) => `
+                <div class="photo-item">
+                  <div class="photo-item-top">
+                    <img src="${p.dataUrl}" alt="Memory ${idx + 1}" class="photo-thumb" />
+                    <div style="min-width:0;">
+                      <div style="font-weight:600; font-size:14px;">Photo #${idx + 1}</div>
+                      <div class="roman-hint">${p.width ? `${p.width}×${p.height}` : 'Compressed'}</div>
+                    </div>
+                    <div class="photo-actions">
+                      <button type="button" class="icon-btn" data-action="move-photo" data-idx="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} aria-label="Move photo up">↑</button>
+                      <button type="button" class="icon-btn" data-action="move-photo" data-idx="${idx}" data-dir="1" ${idx === count - 1 ? 'disabled' : ''} aria-label="Move photo down">↓</button>
+                      <button type="button" class="icon-btn" data-action="remove-photo" data-idx="${idx}" aria-label="Remove photo" style="color:var(--danger);">×</button>
+                    </div>
+                  </div>
+                  <input type="text" class="input" style="min-height:48px; font-size:16px;" data-photo-caption="${idx}" maxlength="80" placeholder="Choti si caption likhein (optional)..." value="${escapeHtml(p.caption || '')}" />
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (step === 6) {
+          const validCount = d.messages.filter((m) => m.text.trim().length > 0).length;
+          canProceed = validCount >= CONFIG.minMessages && d.messages.length <= CONFIG.maxMessages;
+          const occ = OCCASIONS[d.occasion] || OCCASIONS.anniversary;
+          bodyHtml = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <h2 class="section-title">Dil ki choti baatein</h2>
+                <p class="subtitle" style="margin-top:6px;">${CONFIG.minMessages} se ${CONFIG.maxMessages} short messages — partner tap karke kholenge.</p>
+              </div>
+              <span class="badge ${canProceed ? 'badge-success' : 'badge-gold'}">${validCount} / ${CONFIG.minMessages}+</span>
+            </div>
+
+            <div style="margin-top:12px;">
+              <div class="roman-hint" style="margin-bottom:6px;">Idea chahiye? Tap karke bharo:</div>
+              <div class="pill-row">
+                ${occ.starterMessages.slice(0, 3).map((txt, idx) => `
+                  <button type="button" class="chip-btn" style="font-size:13px;" data-action="insert-starter-msg" data-idx="${idx}">+ Idea ${idx + 1}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="option-stack" style="margin-top:14px;">
+              ${d.messages.map((m, idx) => `
+                <div class="msg-row">
+                  <div class="msg-row-head">
+                    <span style="font-size:13.5px; font-weight:600;">Paigham #${idx + 1}</span>
+                    ${d.messages.length > CONFIG.minMessages ? `
+                      <button type="button" class="btn-ghost" style="min-height:48px; min-width:48px; color:var(--danger); padding:6px 10px;" data-action="remove-msg" data-idx="${idx}">Hatao</button>
+                    ` : ''}
+                  </div>
+                  <input type="text" class="input" data-msg-input="${idx}" maxlength="160" placeholder="Ek dil se baat likhein..." value="${escapeHtml(m.text)}" />
+                </div>
+              `).join('')}
+            </div>
+
+            ${d.messages.length < CONFIG.maxMessages ? `
+              <button type="button" class="btn btn-secondary btn-block" style="margin-top:12px;" data-action="add-msg">+ Ek Aur Paigham Jodein (${d.messages.length}/${CONFIG.maxMessages})</button>
+            ` : ''}
+          `;
+        } else if (step === 7) {
+          const playingState = RomanticAudio.getState();
+          canProceed = d.trackId !== 'custom' || d.customTrackUrl.trim().length > 0;
+          bodyHtml = `
+            <h2 class="section-title">Koi dhun chuno (Optional)</h2>
+            <p class="subtitle" style="margin-top:6px;">Pehli tap par pyaari si dhun shuru hogi. Preview sun kar pasand karein.</p>
+
+            <div class="notice notice-warn" style="margin-top:12px;">
+              Apni pasandeeda dhun chunein — tamam music options free hain.
+            </div>
+
+            <div class="option-stack" style="margin-top:14px;">
+              ${Object.values(TRACKS).map((t) => {
+                const isSelected = d.trackId === t.id;
+                const isTrackPlaying = playingState.isPlaying && playingState.activeTrack === t.id;
+                return `
+                  <div class="track-card ${isSelected ? 'selected' : ''}">
+                    <button type="button" style="flex:1; text-align:left; min-height:48px; display:flex; flex-direction:column; justify-content:center;" data-action="select-track" data-track="${t.id}">
+                      <div style="display:flex; align-items:center; gap:8px;">
+                        <span style="font-weight:600; font-size:15.5px;">${escapeHtml(t.name)}</span>
+                        <span class="badge badge-free">Free</span>
+                      </div>
+                      <div class="roman-hint">${escapeHtml(t.desc)}</div>
+                    </button>
+                    ${t.id !== 'none' && t.id !== 'custom' ? `
+                      <button type="button" class="icon-btn" data-action="preview-track" data-track="${t.id}" aria-label="Preview ${escapeHtml(t.name)}">
+                        ${isTrackPlaying ? '■' : '▶'}
+                      </button>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            ${d.trackId === 'custom' ? `
+              <div style="margin-top:12px;">
+                <label class="field-label" for="customTrackInput">Direct MP3 / Audio URL</label>
+                <input id="customTrackInput" class="input" type="url" placeholder="https://example.com/song.mp3" value="${escapeHtml(d.customTrackUrl)}" />
+              </div>
+            ` : ''}
+          `;
+        } else if (step === 8) {
+          canProceed = d.finalNote.trim().length > 0;
+          nextLabel = 'Themes Dekho →';
+          bodyHtml = `
+            <h2 class="section-title">Aakhri khat likho</h2>
+            <p class="subtitle" style="margin-top:6px;">Yeh note screen par lafz-ba-lafz type ho kar aayega.</p>
+
+            <div style="margin-top:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <label class="field-label" for="finalNoteInput" style="margin:0;">Final Note (${escapeHtml(d.partnerName || 'Partner')} ke liye)</label>
+                <button type="button" class="chip-btn" style="min-height:48px; font-size:13px;" data-action="fill-sample-note">Sample note bharo</button>
+              </div>
+              <textarea id="finalNoteInput" class="textarea" maxlength="500" placeholder="Dil ki baat khul kar likhein...">${escapeHtml(d.finalNote)}</textarea>
+              <div class="roman-hint" style="text-align:right; margin-top:4px;">${d.finalNote.length} / 500</div>
+            </div>
+          `;
+        }
+
+        appEl.innerHTML = `
+          <section class="screen">
+            <div class="top-bar">
+              <button type="button" class="icon-btn" data-action="builder-back" aria-label="Back">←</button>
+              <span style="font-size:14px; font-weight:600; color:var(--ink-muted);">Step ${step} / 8</span>
+              <span class="roman-hint">Auto-saved</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" style="transform:scaleX(${pct});"></div>
+            </div>
+
+            <div style="flex:1;">
+              ${bodyHtml}
+            </div>
+
+            <div class="sticky-actions">
+              <button type="button" id="builderNextBtn" class="btn btn-primary btn-block" data-action="builder-next" ${canProceed ? '' : 'disabled'}>${nextLabel}</button>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderThemePicker() {
+        const d = state.draft;
+        const themeObj = THEMES[d.themeId] || THEMES.khat;
+        const t = themeObj.preview;
+        const sender = d.senderName.trim() || 'Zain';
+        const partner = d.partnerName.trim() || 'Hira';
+        const firstMsg = (d.messages.find((m) => m.text.trim()) || { text: 'Tumhare saath har lamha khaas hai.' }).text;
+        const firstPhoto = d.photos[0] || SAMPLE_SVG_PHOTOS[0];
+        const noteText = d.finalNote.trim() || OCCASIONS[d.occasion]?.sampleNote || '';
+
+        let previewContent = '';
+        if (state.themePreviewTab === 'intro') {
+          previewContent = `
+            <div style="text-align:center; padding:8px 0;">
+              <div style="font-size:12px; color:${t.muted}; text-transform:uppercase; letter-spacing:0.06em;">${escapeHtml(OCCASIONS[d.occasion]?.badge || '')}</div>
+              <div class="serif" style="font-size:32px; font-weight:600; margin-top:6px;">${escapeHtml(sender)} &amp; ${escapeHtml(partner)}</div>
+              <div style="font-size:13px; color:${t.muted}; margin-top:4px;">${escapeHtml(formatDisplayDate(d.occasionDate))}</div>
+            </div>
+          `;
+        } else if (state.themePreviewTab === 'message') {
+          previewContent = `
+            <div style="text-align:center; padding:6px 0;">
+              <div style="font-size:12px; color:${t.muted};">Message Card</div>
+              <div class="serif" style="font-size:23px; font-style:italic; margin-top:6px;">“${escapeHtml(firstMsg)}”</div>
+            </div>
+          `;
+        } else if (state.themePreviewTab === 'photo') {
+          previewContent = `
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img src="${firstPhoto.dataUrl}" alt="Preview" style="width:92px; height:98px; border-radius:10px; object-fit:cover; flex-shrink:0;" />
+              <div>
+                <div style="font-size:12px; color:${t.muted};">Photo Memory</div>
+                <div class="serif" style="font-size:19px; font-style:italic; margin-top:4px;">${escapeHtml(firstPhoto.caption || 'Hamari khoobsurat yaad')}</div>
+              </div>
+            </div>
+          `;
+        } else {
+          previewContent = `
+            <div>
+              <div style="font-size:12px; color:${t.muted};">Final Note</div>
+              <div class="serif" style="font-size:18px; line-height:1.4; margin-top:4px;">${escapeHtml(noteText.slice(0, 140))}${noteText.length > 140 ? '…' : ''}</div>
+            </div>
+          `;
+        }
+
+
+        appEl.innerHTML = `
+          <section class="screen">
+            <div class="top-bar">
+              <button type="button" class="icon-btn" data-action="back-to-step8" aria-label="Back">←</button>
+              <h2 class="section-title" style="font-size:24px;">Theme Chuno</h2>
+              <button type="button" class="btn-ghost" data-action="preview-full-draft" style="font-size:14px; font-weight:600;">Full Preview</button>
+            </div>
+
+            <div class="theme-preview-box" style="background:${t.bg}; color:${t.ink}; border-color:rgba(128,128,128,0.22);">
+              <div class="pill-row" style="justify-content:center;">
+                ${['intro', 'message', 'photo', 'note'].map((tab) => `
+                  <button type="button" class="chip-btn" data-action="switch-theme-tab" data-tab="${tab}" style="min-height:48px; padding:6px 12px; font-size:12.5px; background:${state.themePreviewTab === tab ? t.accent : t.surface}; color:${state.themePreviewTab === tab ? t.accentText : t.ink}; border-color:rgba(128,128,128,0.22);">
+                    ${tab === 'intro' ? 'Intro' : tab === 'message' ? 'Msg' : tab === 'photo' ? 'Photo' : 'Note'}
+                  </button>
+                `).join('')}
+              </div>
+
+              ${previewContent}
+
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:${t.muted}; border-top:1px solid rgba(128,128,128,0.18); padding-top:8px;">
+                <span>Theme: <strong>${escapeHtml(themeObj.name)}</strong></span>
+                <span>No watermark</span>
+              </div>
+            </div>
+
+            <div class="theme-grid" style="margin-top:14px;">
+              ${Object.values(THEMES).map((th) => `
+                <button type="button" class="theme-card ${d.themeId === th.id ? 'selected' : ''}" data-action="select-theme" data-theme="${th.id}">
+                  <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                    <span class="serif" style="font-size:21px; font-weight:600;">${escapeHtml(th.name)}</span>
+                    <span class="badge badge-free">Free</span>
+                  </div>
+                  <div class="roman-hint" style="font-size:12.5px;">${escapeHtml(th.subtitle)}</div>
+                  <div class="swatch-strip">
+                    ${th.swatches.map((hex) => `<span class="swatch" style="background:${hex};"></span>`).join('')}
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="card" style="margin-top:14px; padding:14px;">
+              <label class="field-label" for="customSlugInput">Apni Website Ka Custom Link Name (Free)</label>
+              <input id="customSlugInput" class="input" type="text" maxlength="36" placeholder="jaise: abdullah-eshal" value="${escapeHtml(d.slug || slugify(`${d.senderName}-${d.partnerName}`))}" />
+              <div id="slugStatusHint" class="roman-hint" style="margin-top:4px;">Link preview: ?s=${escapeHtml(d.slug || slugify(`${d.senderName}-${d.partnerName}`) || 'pyaar')}</div>
+            </div>
+
+            <div class="sticky-actions">
+              <button type="button" class="btn btn-primary btn-block" data-action="publish-all">Website Banayein — Sab Free →</button>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderFinal() {
+        const site = state.savedSite;
+        if (!site) {
+          state.mode = 'landing';
+          render();
+          return;
+        }
+        const shareUrl = buildShareUrl(site.slug);
+        const shareMsg = `Maine tumhare liye ek chota sa surprise banaya hai ❤️\nYeh link kholo: ${shareUrl}`;
+        const waShareHref = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareMsg)}`;
+
+        appEl.innerHTML = `
+          <section class="screen">
+            <div class="top-bar">
+              <button type="button" class="icon-btn" data-action="go-landing" aria-label="Home">⌂</button>
+              <span class="badge badge-free">Free • All Features</span>
+              <button type="button" class="btn-ghost" data-action="edit-current-site" style="font-size:14px; font-weight:600;">Edit</button>
+            </div>
+
+            <div style="text-align:center; padding:8px 0 16px;">
+              <div class="serif" style="font-size:34px; font-weight:600; line-height:1.1;">Mubarak! Tayyar hai.</div>
+              <p class="subtitle" style="margin-top:6px;">${escapeHtml(site.senderName)} &amp; ${escapeHtml(site.partnerName)} ki website ban gayi hai.</p>
+            </div>
+
+            <div class="card">
+              <div class="field-label">Shareable Link</div>
+              <div class="link-box" id="finalShareLink">${escapeHtml(shareUrl)}</div>
+
+              <div class="option-stack" style="margin-top:14px;">
+                <button type="button" class="btn btn-primary btn-block" data-action="open-created-site">Website Kholo &amp; Dekho</button>
+                <button type="button" class="btn btn-secondary btn-block" data-action="copy-share-link">Link Copy Karein</button>
+                <button type="button" data-action="share-whatsapp" class="btn btn-whatsapp btn-block">WhatsApp Pe Bhejo</button>
+              </div>
+            </div>
+
+
+            <div class="notice" style="margin-top:14px;">
+              <strong>Phase 1 Note:</strong> Abhi sab data aur compressed photos is browser ke <code>localStorage</code> mein save hain — is device par link foran khulega. Phase 2 mein Supabase/Firebase jodne par yeh link har phone par khulega.
+            </div>
+
+            <div class="sticky-actions">
+              <button type="button" class="btn btn-ghost btn-block" data-action="start-fresh">+ Nayi Website Banayein</button>
+            </div>
+          </section>
+        `;
+      }
+
+      /* ======================================================================
+         10. GENERATED ROMANTIC SITE VIEWER (5-SCREEN REVEAL)
+         ====================================================================== */
+      function renderGeneratedSite() {
+        const v = state.viewer;
+        const site = v.site;
+        if (!site) {
+          appEl.innerHTML = `
+            <section class="screen" style="justify-content:center; text-align:center; gap:14px;">
+              <h1 class="page-title">Yeh link is device par nahi mila</h1>
+              <p class="subtitle">Phase 1 mein websites browser ke localStorage mein save hoti hain, ya shayad link ghalat hai.</p>
+              <button type="button" class="btn btn-primary" data-action="go-landing">Apni Website Banayein</button>
+              <button type="button" class="btn btn-secondary" data-action="open-full-sample">Sample Website Dekho</button>
+            </section>
+          `;
+          return;
+        }
+
+        const occ = OCCASIONS[site.occasion] || OCCASIONS.anniversary;
+        const hasMusic = site.trackId && site.trackId !== 'none';
+
+        let screenContent = '';
+
+        if (v.screen === 'intro') {
+          screenContent = `
+            <div class="site-stage" style="gap:18px;">
+              <span class="badge" style="background:var(--t-surface); color:var(--t-muted); border:1px solid var(--t-border); padding:6px 14px;">
+                ${escapeHtml(occ.badge)} • ${escapeHtml(formatDisplayDate(site.occasionDate))}
+              </span>
+              <div>
+                <div style="font-size:14px; color:var(--t-muted); margin-bottom:6px;">Sirf tumhare liye</div>
+                <h1 class="serif" style="font-size:44px; font-weight:600; line-height:1.06;">
+                  ${escapeHtml(site.senderName)} <span style="color:var(--t-accent); font-style:italic;">&amp;</span> ${escapeHtml(site.partnerName)}
+                </h1>
+              </div>
+              <p style="font-size:15.5px; color:var(--t-muted); max-width:300px; line-height:1.5;">
+                Kuch choti baatein, kuch yaadein aur ek khat — aaram se tap karke kholo.
+              </p>
+              <button type="button" class="site-cta" data-action="site-start-journey">
+                Kholo — Dil Se →
+              </button>
+              ${hasMusic ? `<div style="font-size:12.5px; color:var(--t-muted);">♪ Tap karne par dhun shuru hogi</div>` : ''}
+            </div>
+          `;
+        } else if (v.screen === 'messages') {
+          const msgs = site.messages || [];
+          const current = msgs[v.msgIndex] || { text: '' };
+          const isLastMsg = v.msgIndex >= msgs.length - 1;
+          screenContent = `
+            <div class="site-stage" style="gap:16px;">
+              <div style="font-size:13px; font-weight:600; color:var(--t-muted); letter-spacing:0.05em; text-transform:uppercase;">
+                Dil Ki Baat • ${v.msgIndex + 1} / ${msgs.length}
+              </div>
+
+              ${!v.msgRevealed ? `
+                <button type="button" class="reveal-envelope" data-action="site-reveal-msg">
+                  <span class="wax-seal-btn" aria-hidden="true">♥</span>
+                  <div class="serif" style="font-size:25px; font-weight:600;">Paigham #${v.msgIndex + 1} Band Hai</div>
+                  <div style="font-size:14px; color:var(--t-muted);">Kholne ke liye yahan tap karein</div>
+                </button>
+              ` : `
+                <div class="reveal-envelope" style="cursor:default;">
+                  <div class="revealed-quote">“${escapeHtml(current.text)}”</div>
+                  <div style="font-size:13px; color:var(--t-muted);">— ${escapeHtml(site.senderName)}</div>
+                </div>
+                <button type="button" class="site-cta" data-action="site-next-msg">
+                  ${isLastMsg ? 'Yaadein Dekho (Photos) →' : 'Agla Paigham →'}
+                </button>
+              `}
+            </div>
+          `;
+        } else if (v.screen === 'photos') {
+          const photos = site.photos || [];
+          const current = photos[v.photoIndex] || SAMPLE_SVG_PHOTOS[0];
+          const isLastPhoto = v.photoIndex >= photos.length - 1;
+          screenContent = `
+            <div class="site-stage" style="gap:14px; justify-content:flex-start; padding-top:8px;">
+              <div style="font-size:13px; font-weight:600; color:var(--t-muted); letter-spacing:0.05em; text-transform:uppercase;">
+                Hamari Yaadein • ${v.photoIndex + 1} / ${photos.length}
+              </div>
+
+              <div class="polaroid-frame" id="polaroidSwipeArea">
+                <img src="${current.dataUrl}" alt="${escapeHtml(current.caption || 'Memory')}" class="polaroid-img" />
+                <div class="polaroid-caption">
+                  ${escapeHtml(current.caption || `Yaad #${v.photoIndex + 1}`)}
+                </div>
+              </div>
+
+              <div class="memory-controls">
+                <button type="button" class="memory-nav-btn" data-action="site-photo-prev" ${v.photoIndex === 0 ? 'disabled' : ''} aria-label="Previous photo">←</button>
+                <span style="font-size:13px; color:var(--t-muted);">Swipe ya tap karein</span>
+                <button type="button" class="memory-nav-btn" data-action="site-photo-next" ${isLastPhoto ? 'disabled' : ''} aria-label="Next photo">→</button>
+              </div>
+
+              <button type="button" class="site-cta" style="margin-top:6px; width:100%;" data-action="site-to-note">
+                Aakhri Khat Padho →
+              </button>
+            </div>
+          `;
+        } else if (v.screen === 'note') {
+          const skipShow = !v.typingDone && !prefersReducedMotion();
+          screenContent = `
+            <div class="site-stage" style="gap:16px;">
+              <div style="font-size:13px; font-weight:600; color:var(--t-muted); letter-spacing:0.05em; text-transform:uppercase;">
+                Aakhri Khat
+              </div>
+
+              <div class="letter-paper">
+                <div class="serif" style="font-size:20px; font-style:italic; color:var(--t-muted); margin-bottom:10px;">
+                  Pyaari ${escapeHtml(site.partnerName)},
+                </div>
+                <div class="letter-body"><span id="typedNoteTarget"></span><span id="typedCaret" class="typing-caret" style="${v.typingDone ? 'display:none;' : ''}"></span></div>
+                <div class="serif" id="letterSignature" style="font-size:21px; font-weight:600; margin-top:16px; color:var(--t-accent); opacity:${v.typingDone ? 1 : 0}; transition:opacity 300ms ease;">
+                  — Hamesha tumhara, ${escapeHtml(site.senderName)}
+                </div>
+              </div>
+
+              <div id="noteActionWrap" style="width:100%; display:flex; flex-direction:column; gap:10px;">
+                ${skipShow ? `<button type="button" id="skipTypingBtn" class="site-cta-outline" data-action="site-skip-typing">Poora ek saath padho</button>` : ''}
+                <button type="button" id="noteNextBtn" class="site-cta" style="width:100%; ${v.typingDone ? '' : 'display:none;'}" data-action="site-to-ending">Aagay →</button>
+              </div>
+            </div>
+          `;
+        } else if (v.screen === 'ending') {
+          const replyText = encodeURIComponent(`Abhi tumhari ${CONFIG.brandName} website dekhi ❤️ Bahut pyaari lagi!`);
+          screenContent = `
+            <div class="site-stage" style="gap:18px;">
+              <div class="wax-seal-btn" aria-hidden="true">♥</div>
+              <div>
+                <h2 class="serif" style="font-size:36px; font-weight:600; line-height:1.12;">
+                  Yeh lamhe hamesha mehfooz rahenge.
+                </h2>
+                <p style="font-size:15px; color:var(--t-muted); margin-top:8px;">
+                  ${escapeHtml(site.senderName)} &amp; ${escapeHtml(site.partnerName)} • ${escapeHtml(formatDisplayDate(site.occasionDate))}
+                </p>
+              </div>
+
+              <div style="width:100%; display:flex; flex-direction:column; gap:10px; margin-top:6px;">
+                <a href="https://wa.me/?text=${replyText}" target="_blank" rel="noopener noreferrer" class="site-cta" style="text-decoration:none;">
+                  WhatsApp Par Jawab Bhejo
+                </a>
+                <button type="button" class="site-cta-outline" data-action="site-replay">
+                  Dobara Shuru Se Dekho
+                </button>
+                ${v.isPreview ? `
+                  <button type="button" class="site-cta-outline" data-action="exit-preview">
+                    ← Builder Mein Wapas Jao
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        appEl.innerHTML = `
+          <section class="site-root" data-theme="${escapeHtml(site.themeId || 'khat')}">
+            <div class="site-topbar">
+              ${v.isPreview ? `
+                <button type="button" class="site-pill-btn" data-action="exit-preview">← Wapas</button>
+              ` : `<span></span>`}
+              ${hasMusic && v.audioStarted ? `
+                <button type="button" class="site-pill-btn" data-action="toggle-site-audio" aria-label="Toggle music">
+                  ${v.audioMuted ? '♪ Play Dhun' : '♪ Dhun Chal Rahi Hai'}
+                </button>
+              ` : ''}
+            </div>
+
+            ${screenContent}
+
+          </section>
+        `;
+
+        if (v.screen === 'note') {
+          startTypingFinalNote(site.finalNote || '');
+        }
+        if (v.screen === 'photos') {
+          attachPhotoSwipe();
+        }
+      }
+
+      let typingTimer = null;
+      function stopTyping() {
+        if (typingTimer) {
+          clearTimeout(typingTimer);
+          typingTimer = null;
+        }
+      }
+
+      function finishTypingDom(fullText) {
+        stopTyping();
+        state.viewer.typingDone = true;
+        const target = document.getElementById('typedNoteTarget');
+        const caret = document.getElementById('typedCaret');
+        const sig = document.getElementById('letterSignature');
+        const skipBtn = document.getElementById('skipTypingBtn');
+        const nextBtn = document.getElementById('noteNextBtn');
+        if (target) target.textContent = fullText;
+        if (caret) caret.style.display = 'none';
+        if (sig) sig.style.opacity = '1';
+        if (skipBtn) skipBtn.style.display = 'none';
+        if (nextBtn) nextBtn.style.display = 'inline-flex';
+      }
+
+      function startTypingFinalNote(fullText) {
+        stopTyping();
+        if (state.viewer.typingDone || prefersReducedMotion()) {
+          finishTypingDom(fullText);
+          return;
+        }
+        const target = document.getElementById('typedNoteTarget');
+        if (!target) return;
+        let idx = 0;
+        const stepChar = () => {
+          if (state.mode !== 'site' || state.viewer.screen !== 'note') return;
+          idx = Math.min(fullText.length, idx + 2);
+          target.textContent = fullText.slice(0, idx);
+          if (idx >= fullText.length) {
+            finishTypingDom(fullText);
+          } else {
+            typingTimer = setTimeout(stepChar, 34);
+          }
+        };
+        stepChar();
+      }
+
+      function attachPhotoSwipe() {
+        const area = document.getElementById('polaroidSwipeArea');
+        if (!area) return;
+        let startX = 0;
+        let startY = 0;
+        area.addEventListener('touchstart', (e) => {
+          if (!e.touches || !e.touches[0]) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }, { passive: true });
+        area.addEventListener('touchend', (e) => {
+          if (!e.changedTouches || !e.changedTouches[0]) return;
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+          if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            const photos = state.viewer.site?.photos || [];
+            if (dx < 0 && state.viewer.photoIndex < photos.length - 1) {
+              state.viewer.photoIndex++;
+              renderGeneratedSite();
+            } else if (dx > 0 && state.viewer.photoIndex > 0) {
+              state.viewer.photoIndex--;
+              renderGeneratedSite();
+            }
+          }
+        }, { passive: true });
+      }
+
+      /* ======================================================================
+         11. EVENT DELEGATION & INPUT BINDINGS
+         ====================================================================== */
+      function updateBuilderNextButton() {
+        const btn = document.getElementById('builderNextBtn');
+        if (!btn) return;
+        const d = state.draft;
+        let ok = true;
+        if (state.builderStep === 1) ok = d.senderName.trim().length > 0;
+        if (state.builderStep === 2) ok = d.partnerName.trim().length > 0;
+        if (state.builderStep === 4) ok = Boolean(d.occasionDate);
+        if (state.builderStep === 6) {
+          const validCount = d.messages.filter((m) => m.text.trim().length > 0).length;
+          ok = validCount >= CONFIG.minMessages;
+        }
+        if (state.builderStep === 7) ok = d.trackId !== 'custom' || d.customTrackUrl.trim().length > 0;
+        if (state.builderStep === 8) ok = d.finalNote.trim().length > 0;
+        btn.disabled = !ok;
+      }
+
+      appEl.addEventListener('input', (e) => {
+        const t = e.target;
+        if (!t) return;
+
+        if (t.id === 'senderNameInput') {
+          state.draft.senderName = t.value;
+          persistDraftQuiet();
+          updateBuilderNextButton();
+        } else if (t.id === 'partnerNameInput') {
+          state.draft.partnerName = t.value;
+          persistDraftQuiet();
+          updateBuilderNextButton();
+        } else if (t.id === 'occasionDateInput') {
+          state.draft.occasionDate = t.value;
+          persistDraftQuiet();
+          updateBuilderNextButton();
+        } else if (t.id === 'customTrackInput') {
+          state.draft.customTrackUrl = t.value;
+          persistDraftQuiet();
+          updateBuilderNextButton();
+        } else if (t.id === 'finalNoteInput') {
+          state.draft.finalNote = t.value;
+          persistDraftQuiet();
+          updateBuilderNextButton();
+          const counter = t.parentElement?.querySelector('.roman-hint');
+          if (counter) counter.textContent = `${t.value.length} / 500`;
+        } else if (t.dataset.photoCaption !== undefined) {
+          const idx = Number(t.dataset.photoCaption);
+          if (state.draft.photos[idx]) {
+            state.draft.photos[idx].caption = t.value;
+            persistDraftQuiet();
+          }
+        } else if (t.dataset.msgInput !== undefined) {
+          const idx = Number(t.dataset.msgInput);
+          if (state.draft.messages[idx]) {
+            state.draft.messages[idx].text = t.value;
+            persistDraftQuiet();
+            updateBuilderNextButton();
+          }
+        } else if (t.id === 'customSlugInput') {
+          const clean = slugify(t.value);
+          state.draft.slug = clean;
+          persistDraftQuiet();
+          storage.isSlugAvailable(clean, state.draft.id).then((avail) => {
+            const hint = document.getElementById('slugStatusHint');
+            if (!hint) return;
+            if (!clean || clean.length < 3) {
+              hint.textContent = 'Kam az kam 3 letters likhein (jaise: zain-hira)';
+            } else if (!avail) {
+              hint.textContent = `“${clean}” pehle se used hai — kuch aur chuno`;
+            } else {
+              hint.textContent = `✓ Available: ?s=${clean}`;
+            }
+          });
+        }
+      });
+
+      appEl.addEventListener('change', async (e) => {
+        const t = e.target;
+        if (t && t.id === 'photoFileInput' && t.files && t.files.length > 0) {
+          const remaining = CONFIG.maxPhotos - state.draft.photos.length;
+          const files = Array.from(t.files).slice(0, remaining);
+          showToast('Photos compress ho rahi hain...');
+          for (const file of files) {
+            try {
+              const compressed = await compressImageFile(file);
+              state.draft.photos.push({
+                id: 'p_' + Date.now().toString(36) + randomDigits(2),
+                dataUrl: compressed.dataUrl,
+                width: compressed.width,
+                height: compressed.height,
+                caption: '',
+              });
+            } catch (_err) {
+              showToast('Ek photo load nahi ho saki');
+            }
+          }
+          try {
+            await storage.saveDraft(state.draft);
+          } catch (_quotaErr) {
+            showToast('Storage limit bhar gayi — thodi kam photos rakhein');
+          }
+          render();
+        }
+      });
+
+      appEl.addEventListener('click', async (e) => {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const action = el.dataset.action;
+
+        if (action === 'go-landing') {
+          if (el.tagName === 'A') e.preventDefault();
+          RomanticAudio.stop();
+          stopTyping();
+          if (window.location.search || window.location.hash) {
+            try {
+              window.history.replaceState({}, '', window.location.pathname);
+            } catch (_e) {}
+          }
+          state.mode = 'landing';
+          state.savedSitesCount = (await storage.listSites()).length;
+          render();
+          return;
+        }
+
+        if (action === 'switch-sample-occ') {
+          state.landingSampleOccasion = el.dataset.occ;
+          state.landingSampleStep = 'intro';
+          render();
+          return;
+        }
+
+        if (action === 'sample-next') {
+          const order = ['intro', 'message', 'photo'];
+          const idx = order.indexOf(state.landingSampleStep);
+          state.landingSampleStep = order[(idx + 1) % order.length];
+          render();
+          return;
+        }
+
+        if (action === 'open-full-sample') {
+          openSiteViewer(buildSampleSite(state.landingSampleOccasion), true, 'landing');
+          return;
+        }
+
+        if (action === 'open-mysites') {
+          state.mode = 'mysites';
+          render();
+          return;
+        }
+
+        if (action === 'open-saved-site') {
+          const site = await storage.getSite(el.dataset.id);
+          if (site) openSiteViewer(site, true, 'mysites');
+          return;
+        }
+
+        if (action === 'edit-saved-site') {
+          const site = await storage.getSite(el.dataset.id);
+          if (site) {
+            state.draft = JSON.parse(JSON.stringify(site));
+            state.builderStep = 1;
+            state.mode = 'builder';
+            await storage.saveDraft(state.draft);
+            render();
+          }
+          return;
+        }
+
+        if (action === 'start-builder') {
+          state.draft = createDefaultDraft();
+          state.builderStep = 1;
+          state.mode = 'builder';
+          persistDraftQuiet();
+          render();
+          return;
+        }
+
+        if (action === 'resume-draft') {
+          const saved = await storage.loadDraft();
+          if (saved) state.draft = { ...createDefaultDraft(), ...saved };
+          state.builderStep = 1;
+          state.mode = 'builder';
+          render();
+          return;
+        }
+
+        if (action === 'builder-back') {
+          RomanticAudio.stop();
+          if (state.builderStep > 1) {
+            state.builderStep--;
+            render();
+          } else {
+            state.mode = 'landing';
+            render();
+          }
+          return;
+        }
+
+        if (action === 'builder-next') {
+          RomanticAudio.stop();
+          persistDraftQuiet();
+          if (state.builderStep < 8) {
+            state.builderStep++;
+            render();
+          } else {
+            state.mode = 'themes';
+            render();
+          }
+          return;
+        }
+
+        if (action === 'select-occasion') {
+          state.draft.occasion = el.dataset.occ;
+          persistDraftQuiet();
+          render();
+          return;
+        }
+
+        if (action === 'trigger-photo-upload') {
+          const input = document.getElementById('photoFileInput');
+          if (input) input.click();
+          return;
+        }
+
+        if (action === 'fill-sample-photos') {
+          const need = Math.max(0, CONFIG.minPhotos - state.draft.photos.length);
+          const toAdd = SAMPLE_SVG_PHOTOS.slice(0, Math.max(need, 3)).slice(0, CONFIG.maxPhotos - state.draft.photos.length);
+          state.draft.photos.push(...toAdd.map((p, i) => ({ ...p, id: 'sp_' + Date.now() + '_' + i })));
+          persistDraftQuiet();
+          render();
+          return;
+        }
+
+        if (action === 'move-photo') {
+          const idx = Number(el.dataset.idx);
+          const dir = Number(el.dataset.dir);
+          const targetIdx = idx + dir;
+          const arr = state.draft.photos;
+          if (targetIdx >= 0 && targetIdx < arr.length) {
+            [arr[idx], arr[targetIdx]] = [arr[targetIdx], arr[idx]];
+            persistDraftQuiet();
+            render();
+          }
+          return;
+        }
+
+        if (action === 'remove-photo') {
+          const idx = Number(el.dataset.idx);
+          state.draft.photos.splice(idx, 1);
+          persistDraftQuiet();
+          render();
+          return;
+        }
+
+        if (action === 'insert-starter-msg') {
+          const idx = Number(el.dataset.idx);
+          const occ = OCCASIONS[state.draft.occasion] || OCCASIONS.anniversary;
+          const suggestion = occ.starterMessages[idx] || '';
+          const emptySlot = state.draft.messages.find((m) => !m.text.trim());
+          if (emptySlot) {
+            emptySlot.text = suggestion;
+          } else if (state.draft.messages.length < CONFIG.maxMessages) {
+            state.draft.messages.push({ id: 'm_' + Date.now(), text: suggestion });
+          } else {
+            showToast('10 messages poore ho chuke hain');
+          }
+          persistDraftQuiet();
+          render();
+          return;
+        }
+
+        if (action === 'add-msg') {
+          if (state.draft.messages.length < CONFIG.maxMessages) {
+            state.draft.messages.push({ id: 'm_' + Date.now() + randomDigits(2), text: '' });
+            persistDraftQuiet();
+            render();
+          }
+          return;
+        }
+
+        if (action === 'remove-msg') {
+          const idx = Number(el.dataset.idx);
+          if (state.draft.messages.length > CONFIG.minMessages) {
+            state.draft.messages.splice(idx, 1);
+            persistDraftQuiet();
+            render();
+          }
+          return;
+        }
+
+        if (action === 'select-track') {
+          state.draft.trackId = el.dataset.track;
+          persistDraftQuiet();
+          render();
+          return;
+        }
+
+        if (action === 'preview-track') {
+          const trackId = el.dataset.track;
+          const st = RomanticAudio.getState();
+          if (st.isPlaying && st.activeTrack === trackId) {
+            RomanticAudio.stop();
+          } else {
+            RomanticAudio.start(trackId);
+          }
+          render();
+          return;
+        }
+
+        if (action === 'fill-sample-note') {
+          const occ = OCCASIONS[state.draft.occasion] || OCCASIONS.anniversary;
+          state.draft.finalNote = occ.sampleNote;
+          persistDraftQuiet();
+          render();
+          return;
+        }
+
+        if (action === 'back-to-step8') {
+          state.mode = 'builder';
+          state.builderStep = 8;
+          render();
+          return;
+        }
+
+        if (action === 'switch-theme-tab') {
+          state.themePreviewTab = el.dataset.tab;
+          render();
+          return;
+        }
+
+        if (action === 'select-theme') {
+          state.draft.themeId = el.dataset.theme;
+          persistDraftQuiet();
+          render();
+          return;
+        }
+
+        if (action === 'preview-full-draft') {
+          const previewJson = prepareSiteJsonFromDraft(state.draft, 'free', true);
+          openSiteViewer(previewJson, true, 'themes');
+          return;
+        }
+
+        if (action === 'publish-all') {
+          state.draft.plan = 'free';
+          await publishDraft('free');
+          return;
+        }
+
+        if (action === 'open-created-site') {
+          if (state.savedSite) openSiteViewer(state.savedSite, true, 'final');
+          return;
+        }
+
+        if (action === 'copy-share-link') {
+          if (state.savedSite) {
+            const url = buildShareUrl(state.savedSite.slug);
+            const ok = await copyText(url);
+            showToast(ok ? 'Link copy ho gaya!' : 'Link copy nahi ho saka');
+          }
+          return;
+        }
+
+        if (action === 'share-whatsapp') {
+          if (!state.savedSite) {
+            showToast('Pehle website tayyar karein');
+            return;
+          }
+          if (window.location.protocol === 'file:') {
+            showToast('WhatsApp share se pehle website ko public HTTPS hosting par upload karein');
+            return;
+          }
+          const url = buildShareUrl(state.savedSite.slug);
+          const message = `Maine tumhare liye ek chota sa surprise banaya hai ❤️\nYeh link kholo: ${url}`;
+          window.location.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+          return;
+        }
+
+        if (action === 'edit-current-site') {
+          if (state.savedSite) {
+            state.draft = JSON.parse(JSON.stringify(state.savedSite));
+            state.builderStep = 1;
+            state.mode = 'builder';
+            render();
+          }
+          return;
+        }
+
+        if (action === 'start-fresh') {
+          await storage.clearDraft();
+          state.draft = createDefaultDraft();
+          state.savedSite = null;
+          state.existingDraftAvailable = false;
+          state.builderStep = 1;
+          state.mode = 'builder';
+          render();
+          return;
+        }
+
+        /* Viewer Actions */
+        if (action === 'site-start-journey') {
+          const site = state.viewer.site;
+          if (site && site.trackId && site.trackId !== 'none') {
+            state.viewer.audioStarted = RomanticAudio.start(site.trackId, site.customTrackUrl);
+            state.viewer.audioMuted = false;
+          }
+          state.viewer.screen = 'messages';
+          state.viewer.msgIndex = 0;
+          state.viewer.msgRevealed = false;
+          renderGeneratedSite();
+          return;
+        }
+
+        if (action === 'site-reveal-msg') {
+          state.viewer.msgRevealed = true;
+          renderGeneratedSite();
+          return;
+        }
+
+        if (action === 'site-next-msg') {
+          const msgs = state.viewer.site?.messages || [];
+          if (state.viewer.msgIndex < msgs.length - 1) {
+            state.viewer.msgIndex++;
+            state.viewer.msgRevealed = false;
+          } else {
+            state.viewer.screen = 'photos';
+            state.viewer.photoIndex = 0;
+          }
+          renderGeneratedSite();
+          return;
+        }
+
+        if (action === 'site-photo-prev') {
+          if (state.viewer.photoIndex > 0) {
+            state.viewer.photoIndex--;
+            renderGeneratedSite();
+          }
+          return;
+        }
+
+        if (action === 'site-photo-next') {
+          const photos = state.viewer.site?.photos || [];
+          if (state.viewer.photoIndex < photos.length - 1) {
+            state.viewer.photoIndex++;
+            renderGeneratedSite();
+          }
+          return;
+        }
+
+        if (action === 'site-to-note') {
+          state.viewer.screen = 'note';
+          state.viewer.typingDone = false;
+          renderGeneratedSite();
+          return;
+        }
+
+        if (action === 'site-skip-typing') {
+          finishTypingDom(state.viewer.site?.finalNote || '');
+          return;
+        }
+
+        if (action === 'site-to-ending') {
+          stopTyping();
+          state.viewer.screen = 'ending';
+          renderGeneratedSite();
+          return;
+        }
+
+        if (action === 'site-replay') {
+          state.viewer.screen = 'intro';
+          state.viewer.msgIndex = 0;
+          state.viewer.msgRevealed = false;
+          state.viewer.photoIndex = 0;
+          state.viewer.typingDone = false;
+          renderGeneratedSite();
+          return;
+        }
+
+        if (action === 'toggle-site-audio') {
+          const site = state.viewer.site;
+          if (!site) return;
+          if (state.viewer.audioMuted) {
+            RomanticAudio.start(site.trackId, site.customTrackUrl);
+            state.viewer.audioMuted = false;
+          } else {
+            RomanticAudio.stop();
+            state.viewer.audioMuted = true;
+          }
+          renderGeneratedSite();
+          return;
+        }
+
+        if (action === 'exit-preview') {
+          RomanticAudio.stop();
+          stopTyping();
+          state.mode = state.viewer.returnMode || 'landing';
+          render();
+          return;
+        }
+
+      });
+
+      function prepareSiteJsonFromDraft(draft, plan, preserveVisualPreview = false) {
+        const selectedTheme = THEMES[draft.themeId] || THEMES.khat;
+        const finalThemeId = selectedTheme.id;
+        const finalTrackId = draft.trackId || 'none';
+        const cleanMessages = (draft.messages || []).filter((m) => m.text && m.text.trim().length > 0);
+        const cleanPhotos = (draft.photos && draft.photos.length > 0) ? draft.photos : SAMPLE_SVG_PHOTOS.slice(0, 3);
+
+        return {
+          id: draft.id,
+          slug: slugify(draft.slug || `${draft.senderName}-${draft.partnerName}`),
+          plan: 'free',
+          orderId: draft.orderId,
+          senderName: draft.senderName.trim() || 'Zain',
+          partnerName: draft.partnerName.trim() || 'Hira',
+          occasion: draft.occasion || 'anniversary',
+          occasionDate: draft.occasionDate || '',
+          themeId: finalThemeId,
+          trackId: finalTrackId,
+          customTrackUrl: draft.customTrackUrl || '',
+          photos: cleanPhotos,
+          messages: cleanMessages.length > 0 ? cleanMessages : OCCASIONS.anniversary.starterMessages.slice(0, 3).map((t, i) => ({ id: 'm' + i, text: t })),
+          finalNote: draft.finalNote.trim() || OCCASIONS[draft.occasion]?.sampleNote || '',
+        };
+      }
+
+      async function publishDraft(plan) {
+        try {
+          const payload = prepareSiteJsonFromDraft(state.draft, plan, false);
+          const saved = await storage.saveSite(payload);
+          state.savedSite = saved;
+          state.draft.id = saved.id;
+          state.draft.slug = saved.slug;
+          state.draft.plan = saved.plan;
+          await storage.saveDraft(state.draft);
+          state.mode = 'final';
+          render();
+        } catch (err) {
+          showToast('Save karne mein masla hua — shayad storage full hai');
+        }
+      }
+
+      function openSiteViewer(siteJson, isPreview, returnMode) {
+        RomanticAudio.stop();
+        stopTyping();
+        state.viewer = {
+          site: siteJson,
+          isPreview,
+          returnMode,
+          screen: 'intro',
+          msgIndex: 0,
+          msgRevealed: false,
+          photoIndex: 0,
+          audioStarted: false,
+          audioMuted: false,
+          typingDone: false,
+        };
+        state.mode = 'site';
+        render();
+      }
+
+      /* ======================================================================
+         13. BOOTSTRAP
+         ====================================================================== */
+      async function boot() {
+        const route = getRouteFromLocation();
+        if (route.type === 'sample') {
+          openSiteViewer(buildSampleSite('anniversary'), false, 'landing');
+          return;
+        }
+
+        if (route.type === 'site') {
+          const found = await storage.getSite(route.key);
+          openSiteViewer(found, false, 'landing');
+          return;
+        }
+
+        const existingDraft = await storage.loadDraft();
+        const sites = await storage.listSites();
+        state.savedSitesCount = sites.length;
+        state.existingDraftAvailable = Boolean(existingDraft && (existingDraft.senderName || existingDraft.partnerName || (existingDraft.photos && existingDraft.photos.length)));
+        state.mode = 'landing';
+        render();
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
